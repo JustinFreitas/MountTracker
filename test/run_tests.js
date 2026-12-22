@@ -192,6 +192,26 @@ async function runTests() {
             return { path = nodePath }
         end
 
+        function DB.getPath(nodeOrPath, sSubPath)
+            local sBase = nodePathOf(nodeOrPath)
+            if sSubPath and sSubPath ~= "" then
+                return sBase .. "." .. sSubPath
+            end
+            return sBase
+        end
+
+        function DB.deleteNode(nodeOrPath)
+            if type(nodeOrPath) == "table" and nodeOrPath.delete then
+                nodeOrPath.delete()
+                return
+            end
+            local sPath = nodePathOf(nodeOrPath)
+            local sParent, sKey = sPath:match("^(.*)%.([^.]+)$")
+            if sParent and sKey and dbChildren[sParent] then
+                dbChildren[sParent][sKey] = nil
+            end
+        end
+
         function DB.setChildren(nodePath, children)
             dbChildren[nodePath] = children
         end

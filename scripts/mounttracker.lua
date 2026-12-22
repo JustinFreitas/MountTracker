@@ -439,7 +439,7 @@ function deleteAllMountOrRiderEffects(nodeCT)
 
 	for _,nodeEffect in pairs(DB.getChildren(nodeCT, EFFECTS)) do
 		if isMountOrRiderEffectNode(nodeEffect) then
-			nodeEffect.delete()
+			DB.deleteNode(nodeEffect)
 		end
 	end
 end
@@ -453,7 +453,7 @@ function deletePairedEffectNode(nodeCT)
 		if hasRider(nodeMountOfEffectRider, ActorManager.getDisplayName(nodeCT)) then
 			local nodeRiderEffectOfMount = getRiderEffectNode(nodeMountOfEffectRider)
 			if nodeRiderEffectOfMount then
-				nodeRiderEffectOfMount.delete()
+				DB.deleteNode(nodeRiderEffectOfMount)
 			end
 		end
 	end
@@ -465,7 +465,7 @@ function deletePairedEffectNode(nodeCT)
 		if hasMount(nodeRiderOfEffectMount, ActorManager.getDisplayName(nodeCT)) then
 			local nodeMountEffectOfRider = getMountEffectNode(nodeRiderOfEffectMount)
 			if nodeMountEffectOfRider then
-				nodeMountEffectOfRider.delete()
+				DB.deleteNode(nodeMountEffectOfRider)
 			end
 		end
 	end
@@ -662,7 +662,7 @@ function getActiveDuplicateCTNodePath(sCTNode)
 	if nodeActive then
 		local sActiveName = ActorManager.getDisplayName(nodeActive)
 		if sActiveName and sActiveName:lower() == sName:lower() then
-			return nodeActive.getPath()
+			return DB.getPath(nodeActive)
 		end
 	end
 
